@@ -6,7 +6,8 @@
 ##############################################################
 
 #TODO: Fill up the contents below in order to reference your assignment 3 git contents
-AESD_ASSIGNMENTS_VERSION = 'a3da4d487cabe85d02e060aa041b6bbe8f8cf5ca'
+#AESD_ASSIGNMENTS_VERSION = main
+AESD_ASSIGNMENTS_VERSION = 'c81fa8453d1bac4033e1e31d3fb012dd6b7d9295'
 # Note: Be sure to reference the *ssh* repository URL here (not https) to work properly
 # with ssh keys and the automated build/test system.
 # Your site should start with git@github.com:
@@ -16,6 +17,7 @@ AESD_ASSIGNMENTS_GIT_SUBMODULES = YES
 
 define AESD_ASSIGNMENTS_BUILD_CMDS
 	$(MAKE) $(TARGET_CONFIGURE_OPTS) -C $(@D)/finder-app all
+	$(MAKE) CC="$(TARGET_CC)" LDFLAGS="$(TARGET_LDFLAGS)" -C $(@D)/server
 endef
 
 # TODO add your writer, finder and finder-test utilities/scripts to the installation steps below
@@ -27,20 +29,8 @@ define AESD_ASSIGNMENTS_INSTALL_TARGET_CMDS
 	$(INSTALL) -D -m 0644 $(@D)/finder-app/conf/username.txt   $(TARGET_DIR)/etc/finder-app/conf/username.txt
 	$(INSTALL) -D -m 0644 $(@D)/finder-app/conf/assignment.txt $(TARGET_DIR)/etc/finder-app/conf/assignment.txt
 
-
-	# 建立目標系統所需的目錄 (/usr/bin 與 /etc/finder-app/conf)
-#	$(INSTALL) -d -m 0755 $(TARGET_DIR)/usr/bin
-#	$(INSTALL) -d -m 0755 $(TARGET_DIR)/etc/finder-app/conf
-
-	# 安裝 cross-compiled 的 writer 執行檔到 /usr/bin
-#	$(INSTALL) -m 0755 $(@D)/writer/writer $(TARGET_DIR)/usr/bin/
-
-	# 安裝 shell 腳本到 /usr/bin（讓它們可以直接在環境變數 PATH 中被執行）
-#	$(INSTALL) -m 0755 $(@D)/finder-app/finder.sh $(TARGET_DIR)/usr/bin/
-#	$(INSTALL) -m 0755 $(@D)/finder-app/finder-test.sh $(TARGET_DIR)/usr/bin/
-	
-	# 安裝設定檔到 /etc/finder-app/conf/
-#	$(INSTALL) -m 0644 $(@D)/finder-app/conf/* $(TARGET_DIR)/etc/finder-app/conf/
+	$(INSTALL) -D -m 0755 $(@D)/server/aesdsocket             $(TARGET_DIR)/usr/bin/aesdsocket
+	$(INSTALL) -D -m 0755 $(@D)/server/aesdsocket-start-stop  $(TARGET_DIR)/etc/init.d/S99aesdsocket
 
 
 #	$(INSTALL) -d 0755 $(@D)/conf/ $(TARGET_DIR)/etc/finder-app/conf/
